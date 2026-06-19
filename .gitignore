@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.pytest_tmp/
+.pytest_run_tmp/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Environments
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data and generated reports
+data/*.csv
+data/raw/*
+data/processed/*
+data/features/*
+reports/*
+frontend/*.html
+
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/features/.gitkeep
+!reports/.gitkeep
+!frontend/.gitkeep
+
+# Local settings
+.env
+.vscode/
+.DS_Store
+Thumbs.db

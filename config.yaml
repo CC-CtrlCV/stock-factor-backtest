@@ -1,0 +1,60 @@
+data:
+  source: yfinance
+  local_files:
+    AAPL: data/aapl_us_d.csv
+  tickers:
+    - AAPL
+    - MSFT
+    - GOOGL
+    - AMZN
+    - META
+    - NVDA
+    - JPM
+    - XOM
+    - UNH
+    - SPY
+  benchmark: SPY
+  start_date: "2015-01-01"
+  end_date: "2025-12-31"
+  raw_path: data/raw/market_data.csv
+  processed_path: data/processed/market_data.csv
+  feature_path: data/features/factor_dataset.csv
+  use_cache: true
+
+features:
+  momentum_windows: [5, 10, 20]
+  volatility_windows: [10, 20]
+  moving_average_windows: [5, 20]
+  volume_windows: [5, 20]
+
+label:
+  horizon: 5
+
+model:
+  models:
+    - ridge
+    - random_forest
+    - lightgbm
+  train_ratio: 0.6
+  validation_ratio: 0.2
+  random_state: 42
+  prediction_path: data/features/model_predictions.csv
+  metrics_path: reports/model_metrics.csv
+
+backtest:
+  top_n: 5
+  rebalance_frequency: W
+  transaction_cost: 0.001
+  initial_capital: 1000000
+  portfolio_path: reports/backtest_nav.csv
+  metrics_path: reports/backtest_metrics.csv
+
+report:
+  output_path: reports/research_report.html
+  nav_chart_path: reports/nav_curve.png
+  drawdown_chart_path: reports/drawdown_curve.png
+  model_metrics_chart_path: reports/model_metrics.png
+  backtest_metrics_chart_path: reports/backtest_metrics.png
+
+frontend:
+  output_path: frontend/index.html
